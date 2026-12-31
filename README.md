@@ -1,6 +1,8 @@
 # Rastro Unidade
 
-**O teste final leu um MAC já visto na montagem. É a mesma unidade ou uma etiqueta vinculada a dois produtos?** Esta demonstração de rastreabilidade cruza os eventos de produção, preserva a leitura original e entrega uma fila de exceções com lote, linha e etapa. Os identificadores são fictícios.
+**Duas etiquetas mostram o mesmo endereço de rede. A equipe leu o mesmo aparelho duas vezes ou cadastrou dois aparelhos com o mesmo endereço?** O número de série identifica o aparelho. O MAC identifica sua conexão de rede. Neste exemplo, cada aparelho tem uma conexão. O programa acompanha esse par de códigos da montagem ao teste e aponta o que precisa de revisão.
+
+[Abra o relatório de exemplo](dados/excecoes_exemplo.csv) e procure **E04** e **E05**. O mesmo MAC aparece em dois números de série, em lotes diferentes. Já o aparelho **SIM-0001** aparece três vezes nos [registros de produção](dados/leituras.csv): ele passou por três etapas com o mesmo par de códigos. As leituras são fictícias.
 
 ## Experimente
 
@@ -22,8 +24,8 @@ O primeiro comando lê [11 eventos de exemplo](dados/leituras.csv) e gera `excec
 
 ## Regras e interpretação
 
-O contrato considera uma interface por unidade e seriais sensíveis a maiúsculas. O [leitor Python](rastrear.py) aceita MAC com seis octetos separados por dois-pontos ou hífens, três grupos de quatro dígitos separados por pontos ou 12 hexadecimais contínuos. Guarda os campos originais ao lado dos normalizados. O arquivo deve ter o cabeçalho do exemplo. Um identificador de evento duplicado interrompe a carga.
+Nesta demonstração, letras maiúsculas e minúsculas contam como caracteres diferentes no número de série. O [programa em Python](rastrear.py) reconhece o mesmo MAC escrito com dois-pontos, hífens, pontos ou sem separador. Ele guarda tanto a leitura original quanto a escrita padronizada para que você possa conferir a etiqueta. O arquivo deve ter o cabeçalho do exemplo. Se dois registros tiverem o mesmo código de evento, a leitura para e indica o erro.
 
-O [SQL](sql/excecoes.sql) identifica pares distintos antes de agrupar por MAC ou serial. Em seguida volta às leituras para recuperar a evidência de cada etapa. Um evento pode ter vários motivos. O total para revisão conta cada evento uma vez. A análise cobre os lotes presentes no CSV de entrada. Para investigar conflitos entre dias, inclua o histórico correspondente.
+A [consulta ao banco de dados, escrita em SQL](sql/excecoes.sql), faz duas perguntas. O mesmo endereço aparece em mais de um aparelho? O mesmo aparelho aparece com mais de um endereço? Quando encontra um conflito, traz as leituras das etapas envolvidas. Uma leitura pode aparecer no relatório por dois motivos, mas conta apenas uma vez no total para revisão. Para comparar lotes de dias diferentes, inclua as leituras desses dias no arquivo de entrada.
 
-A fila orienta a investigação: uma troca de placa autorizada ou um equipamento com múltiplas interfaces exige uma regra de negócio própria. A decisão de liberar a unidade cabe à equipe de qualidade.
+A equipe usa a lista para decidir o que investigar. Um técnico pode, por exemplo, ter trocado a placa de rede com autorização. Nesse caso, é preciso conferir o histórico da troca antes de decidir se o aparelho pode ser liberado. Equipamentos com mais de uma conexão de rede precisam de uma regra própria.
