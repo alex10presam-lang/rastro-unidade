@@ -1,0 +1,12 @@
+evento,lote,linha,etapa,serial,mac
+E01,L-01,Linha A,Montagem,SIM-0001,02:00:00:00:00:01
+E02,L-01,Linha A,Teste,SIM-0001,0200.0000.0001
+E03,L-01,Linha A,Expedição,SIM-0001,02-00-00-00-00-01
+E04,L-01,Linha A,Montagem,SIM-0002,02:00:00:00:00:0a
+E05,L-02,Linha B,Teste,SIM-0003,02000000000A
+E06,L-02,Linha B,Montagem,SIM-0004,02:00:00:00:00:04
+E07,L-02,Linha B,Teste,SIM-0004,02:00:00:00:00:05
+E08,L-03,Linha A,Montagem,SIM-0005,02:00:00:00:00:GG
+E09,L-03,Linha A,Teste,,02:00:00:00:00:06
+E10,L-04,Linha B,Teste,SIM-0007,02:00:00:00:00:07
+E11,L-03,Linha A,Teste,SIM-0008,
